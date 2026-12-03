@@ -17,12 +17,10 @@
             </tr>
             <tr>
                 <th scope="row">Date d'achat</th>
-                {# Le filtre date n'est appliqué que si la date existe #}
                 <td>{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Inconnue' }}</td>
             </tr>
             <tr>
                 <th scope="row">Description</th>
-                {# nl2br garde les retours à la ligne ; il s'applique après l'échappement HTML #}
                 <td>{{ materiel.description ? materiel.description|nl2br : 'Aucune description.' }}</td>
             </tr>
         </tbody>

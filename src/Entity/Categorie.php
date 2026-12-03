@@ -19,10 +19,6 @@ class Categorie
     private ?string $nom = null;
 
     /**
-     * Côté « inverse » de la relation : une catégorie contient plusieurs matériels.
-     * C'est Materiel::$categorie qui porte la clé étrangère en base.
-     * OrderBy : getMateriels() renvoie les matériels triés par nom.
-     *
      * @var Collection<int, Materiel>
      */
     #[ORM\OneToMany(targetEntity: Materiel::class, mappedBy: 'categorie')]
@@ -71,15 +67,11 @@ class Categorie
 
     public function removeMateriel(Materiel $materiel): static
     {
-        // Pas de setCategorie(null) : la catégorie d'un matériel est obligatoire
         $this->materiels->removeElement($materiel);
 
         return $this;
     }
 
-    /**
-     * Permet d'afficher une catégorie directement dans Twig ou dans une liste déroulante.
-     */
     public function __toString(): string
     {
         return (string) $this->nom;

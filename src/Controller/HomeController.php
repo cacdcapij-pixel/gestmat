@@ -13,7 +13,6 @@ class HomeController extends AbstractController
     public function index(MaterielRepository $materielRepository): Response
     {
         return $this->render('home/index.html.twig', [
-            // count([]) : SELECT COUNT(*) fait par la base, sans charger les objets
             'nbMateriels' => $materielRepository->count([]),
         ]);
     }

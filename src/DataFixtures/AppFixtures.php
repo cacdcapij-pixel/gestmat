@@ -11,7 +11,6 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // --- Catégories ---
         $categories = [];
         foreach (['Ordinateurs portables', 'Vidéoprojecteurs', 'Caméras', 'Kits Arduino'] as $nom) {
             $categorie = new Categorie();
@@ -20,9 +19,6 @@ class AppFixtures extends Fixture
             $categories[$nom] = $categorie;
         }
 
-        // --- Matériels ---
-        // [nom, catégorie, description (ou null), date d'achat (ou null)]
-        // Certains n'ont ni description ni date d'achat, comme le demande le sujet.
         $materiels = [
             ['Ordinateur portable Dell Latitude 5440', 'Ordinateurs portables', 'Core i5, 16 Go de RAM, SSD 512 Go. Chargeur fourni.', '2024-09-02'],
             ['Ordinateur portable HP ProBook 450', 'Ordinateurs portables', 'Écran 15,6 pouces, pavé numérique.', '2023-01-16'],
@@ -41,7 +37,6 @@ class AppFixtures extends Fixture
         foreach ($materiels as $i => [$nom, $nomCategorie, $description, $date]) {
             $materiel = new Materiel();
             $materiel->setNom($nom);
-            // sprintf('%04d', 1) donne "0001" : on obtient MAT-0001, MAT-0002…
             $materiel->setReference(sprintf('MAT-%04d', $i + 1));
             $materiel->setDescription($description);
             $materiel->setDateAchat($date ? new \DateTimeImmutable($date) : null);

@@ -17,7 +17,6 @@ class Materiel
     #[ORM\Column(length: 100)]
     private ?string $nom = null;
 
-    // unique: true crée un index UNIQUE en base : deux matériels ne peuvent pas avoir la même référence
     #[ORM\Column(length: 8, unique: true)]
     private ?string $reference = null;
 
@@ -27,8 +26,6 @@ class Materiel
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $dateAchat = null;
 
-    // Côté « propriétaire » de la relation : c'est ici qu'est la clé étrangère categorie_id.
-    // nullable: false → un matériel a forcément une catégorie.
     #[ORM\ManyToOne(inversedBy: 'materiels')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Categorie $categorie = null;

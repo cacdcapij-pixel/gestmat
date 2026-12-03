@@ -5,7 +5,6 @@
 {% block body %}
     <h1>Catalogue du matériel</h1>
 
-    {# Formulaire en GET : la recherche apparaît dans l'URL (/materiels?q=ordi) #}
     <form method="get" action="{{ path('app_materiel_index') }}" class="row g-2 my-3">
         <div class="col-sm-8 col-md-6">
             <input type="search" name="q" value="{{ recherche }}" class="form-control" placeholder="Rechercher par nom…" aria-label="Rechercher par nom">
