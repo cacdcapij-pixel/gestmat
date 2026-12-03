@@ -21,10 +21,12 @@ class Categorie
     /**
      * Côté « inverse » de la relation : une catégorie contient plusieurs matériels.
      * C'est Materiel::$categorie qui porte la clé étrangère en base.
+     * OrderBy : getMateriels() renvoie les matériels triés par nom.
      *
      * @var Collection<int, Materiel>
      */
     #[ORM\OneToMany(targetEntity: Materiel::class, mappedBy: 'categorie')]
+    #[ORM\OrderBy(['nom' => 'ASC'])]
     private Collection $materiels;
 
     public function __construct()

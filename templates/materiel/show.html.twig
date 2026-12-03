@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ materiel.nom }} · GestMat{% endblock %}
+
+{% block body %}
+    <h1>{{ materiel.nom }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th scope="row" class="w-25">Référence</th>
+                <td>{{ materiel.reference }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Catégorie</th>
+                <td><a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></td>
+            </tr>
+            <tr>
+                <th scope="row">Date d'achat</th>
+                {# Le filtre date n'est appliqué que si la date existe #}
+                <td>{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Inconnue' }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Description</th>
+                {# nl2br garde les retours à la ligne ; il s'applique après l'échappement HTML #}
+                <td>{{ materiel.description ? materiel.description|nl2br : 'Aucune description.' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
+{% endblock %}

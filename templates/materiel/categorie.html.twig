@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }} · GestMat{% endblock %}
+
+{% block body %}
+    {% set nombre = categorie.materiels|length %}
+
+    <h1>{{ categorie.nom }}</h1>
+    <p>{{ nombre }} matériel{{ nombre > 1 ? 's' }} dans cette catégorie.</p>
+
+    {% if nombre > 0 %}
+        <ul class="list-group mb-3">
+            {% for materiel in categorie.materiels %}
+                <li class="list-group-item">
+                    <span class="text-muted me-2">{{ materiel.reference }}</span>
+                    <a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
+{% endblock %}
