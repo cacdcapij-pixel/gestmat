@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ categorie.nom }} · GestMat{% endblock %}
+
+{% block body %}
+    <h1>Modifier la catégorie</h1>
+
+    {{ include('categorie/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        <a href="{{ path('app_categorie_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+        {{ include('categorie/_delete_form.html.twig') }}
+    </div>
+{% endblock %}
