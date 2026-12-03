@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un matériel · GestMat{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un matériel</h1>
+
+    {{ include('materiel/_form.html.twig', {bouton: 'Ajouter', annuler: path('app_materiel_index')}) }}
+{% endblock %}
